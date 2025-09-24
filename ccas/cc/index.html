@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout PIX • SEDEX R$ 28,30</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Biblioteca de QR Code (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-MBk3j2U0rA6xgSxXY5/2nH3tad4pK1zR1vW8QH3iQdV2nG5sGZs0kqH8n9wbVsyJg8WnXy9o6Z6C1bBka6Q4Eg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <style>
+    body { background-color:#f3f4f6; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+    .constrained-width { max-width:32rem; margin-left:auto; margin-right:auto; padding:0 1rem; }
+    @media (min-width:640px){ .constrained-width{ padding:0 } }
+    #pay-button { transition:opacity .2s }
+    #pay-button:disabled { opacity:.6; cursor:not-allowed }
+    @keyframes backdropFadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes popupSlideIn{ from{opacity:0; transform:translateY(-20px)} to{opacity:1; transform:translateY(0)} }
+  </style>
+</head>
+<body>
+
+<form id="payment-form" class="space-y-6 py-6">
+  <main id="checkout-container" class="space-y-6">
+    <div class="constrained-width">
+      <div class="w-full bg-gray-200 overflow-hidden rounded-xl">
+        <div class="w-full h-40 sm:h-56 bg-gradient-to-br from-slate-800 to-slate-600 flex items-center justify-center text-white text-lg font-semibold">
+          Banner SEDEX • R$ 28,30
+        </div>
+      </div>
+    </div>
+
+    <div class="constrained-width">
+      <div class="shadow-lg p-5 bg-white rounded-xl">
+        <p class="text-sm text-gray-600 font-medium mb-4">Envio Escolhido:</p>
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-md border border-gray-200 bg-gray-50 flex items-center justify-center text-xs text-gray-500">SEDEX</div>
+          <div class="flex-grow">
+            <h3 class="font-bold text-gray-800">SEDEX</h3>
+            <p class="text-lg font-semibold text-green-600">R$ 28,30</p>
+          </div>
+        </div>
+        <hr class="my-4">
+        <div class="flex justify-between items-center">
+          <p class="font-bold text-lg text-gray-800">Total:</p>
+          <p id="total-price" class="font-bold text-lg text-gray-800">R$ 28,30</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="constrained-width">
+      <div class="shadow-lg p-6 sm:p-8 bg-white rounded-xl">
+        <div class="flex items-center mb-6">
+          <span class="text-white rounded-full h-8 w-8 flex items-center justify-center font-bold text-lg mr-3 flex-shrink-0 bg-sky-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+          </span>
+          <h2 class="text-xl font-bold text-gray-800">Identifique-se</h2>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="name" class="block text-sm font-medium text-gray-600 mb-1">Nome e sobrenome</label>
+            <input type="text" id="name" name="name" placeholder="Nome e sobrenome" required class="w-full p-3 bg-gray-50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-500 rounded-md">
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-600 mb-1">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="E-mail" required class="w-full p-3 bg-gray-50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-500 rounded-md">
+          </div>
+          <div>
+            <label for="document" class="block text-sm font-medium text-gray-600 mb-1">CPF</label>
+            <input type="text" id="document" name="document" placeholder="000.000.000-00" required maxlength="14" class="w-full p-3 bg-gray-50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-500 rounded-md">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="constrained-width">
+      <div class="shadow-lg p-6 sm:p-8 bg-white rounded-xl">
+        <div class="flex items-center mb-4">
+          <span class="text-white rounded-full h-8 w-8 flex items-center justify-center font-bold text-lg mr-3 flex-shrink-0 bg-sky-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15A2.25 2.25 0 002.25 6.75v10.5A2.25 2.25 0 004.5 21z"/></svg>
+          </span>
+          <h2 class="text-xl font-bold text-gray-800">Pagamento</h2>
+        </div>
+
+        <div class="p-3 bg-gray-50 border border-gray-200 rounded-md text-gray-700 mb-4">
+          Valor a pagar: <strong>R$ 28,30</strong>
+        </div>
+
+        <button type="submit" id="pay-button" class="w-full p-4 text-white font-bold text-lg uppercase hover:opacity-90 flex items-center justify-center rounded-lg" style="background-color:#57b4e7">
+          <span>PAGAR AGORA</span>
+        </button>
+        <div class="mt-4 text-center text-gray-500 text-sm flex items-center justify-center gap-2">
+          <span>Pagamento via <strong>PIX</strong> com QR Code e Copia e Cola.</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</form>
+
+<!-- Modal PIX -->
+<div id="pix-modal" class="hidden fixed top-0 left-0 w-full h-full bg-black/70 z-[9999] flex items-center justify-center" style="animation:backdropFadeIn .3s ease-out forwards">
+  <div style="background:#fff; padding:32px; border-radius:16px; max-width:380px; width:90%; box-shadow:0 8px 24px rgba(0,0,0,.2); font-family:Inter, sans-serif; position:relative; animation:popupSlideIn .3s ease-out forwards; text-align:center">
+    <button id="pix-modal-close" style="position:absolute; top:10px; right:15px; font-size:24px; color:#9ca3af; background:none; border:none; cursor:pointer">×</button>
+    <h2 style="margin:0 0 16px; font-size:20px; color:#1f2937; line-height:1.4">Pagamento via PIX</h2>
+    <div style="display:flex; justify-content:center; margin-bottom:16px">
+      <div id="qrcode" style="padding:4px; background:#fff; border-radius:4px; line-height:0"></div>
+    </div>
+    <input id="pix-code-input" type="text" readonly style="width:100%; box-sizing:border-box; padding:12px; font-size:14px; margin-bottom:12px; border:1px solid #d1d5db; border-radius:8px; color:#374151; background:#f9fafb; text-align:center; font-family:monospace">
+    <button id="copy-button" style="background:#5eb4e5; color:#fff; border:none; width:100%; padding:14px 20px; border-radius:8px; font-weight:600; font-size:15px; cursor:pointer; transition:filter .2s ease; margin-bottom:16px" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='brightness(1)'">
+      Copiar código PIX
+    </button>
+    <div class="modal-info" style="font-size:14px; color:#0f172a; line-height:1.5; text-align:center">
+      <p style="margin:8px 0;">💰 Valor: <strong id="pix-valor">--</strong></p>
+      <p style="margin:8px 0;">🕒 Válido até: <span id="modal-expiration">--</span></p>
+      <p class="modal-warning" style="margin:12px 0 0; color:#5eb4e5; font-weight:bold">
+        Copie o código, pague no seu app (Copia e Cola) e pronto.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Seu JS -->
+<script src="pix-qrcode.js"></script>
+</body>
+</html>
